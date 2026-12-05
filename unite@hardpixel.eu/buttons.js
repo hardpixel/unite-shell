@@ -67,14 +67,27 @@ export const AppmenuLabel = GObject.registerClass(
     }
 
     setReactive(reactive) {
-      this.reactive = reactive
+      if (this.reactive != reactive) {
+        this.reactive = reactive
+        this._syncHover()
+      }
     }
 
     setVisible(visible) {
       if (this.container.visible != visible) {
         this.container.visible = visible
-        this.set_hover(false)
+        this._syncHover()
       }
+    }
+
+    _syncHover() {
+      // Crossing events are not delivered while the button is hidden or not
+      // reactive, and since GNOME 51 St no longer resyncs hover with the
+      // pointer position, so the highlight could get stuck. Sync it manually.
+      const [x, y] = global.get_pointer()
+      const actor  = global.stage.get_actor_at_pos(Clutter.PickMode.REACTIVE, x, y)
+
+      this.set_hover(actor != null && this.contains(actor))
     }
 
     toggleIcon(hidden) {
