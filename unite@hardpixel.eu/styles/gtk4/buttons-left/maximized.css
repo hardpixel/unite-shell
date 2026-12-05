@@ -7,7 +7,7 @@
   opacity: 0;
 }
 
-.maximized .titlebar.default-decoration {
+.maximized .titlebar.default-decoration:not(.chromium) {
   margin: -200px 0 0;
   opacity: 0;
 }

@@ -1,11 +1,11 @@
-.tiled > headerbar:not(.selection-mode),
-.tiled > .titlebar:not(.selection-mode),
-.tiled > headerbar > headerbar:not(.selection-mode),
-.tiled > .titlebar > .titlebar:not(.selection-mode),
-.tiled > .titlebar > stack > headerbar:not(.selection-mode),
-.tiled headerbar:last-child:not(.selection-mode),
-.tiled .titlebar:last-child:not(.selection-mode),
-.tiled .windowhandle:not(.selection-mode) {
+.tiled > headerbar:not(.selection-mode):not(.chromium),
+.tiled > .titlebar:not(.selection-mode):not(.chromium),
+.tiled > headerbar > headerbar:not(.selection-mode):not(.chromium),
+.tiled > .titlebar > .titlebar:not(.selection-mode):not(.chromium),
+.tiled > .titlebar > stack > headerbar:not(.selection-mode):not(.chromium),
+.tiled headerbar:last-child:not(.selection-mode):not(.chromium),
+.tiled .titlebar:last-child:not(.selection-mode):not(.chromium),
+.tiled .windowhandle:not(.selection-mode):not(.chromium) {
   padding-right: 0;
 }
 
@@ -15,7 +15,7 @@
   opacity: 0;
 }
 
-.tiled .titlebar.default-decoration {
+.tiled .titlebar.default-decoration:not(.chromium) {
   margin: -200px 0 0;
   opacity: 0;
 }
