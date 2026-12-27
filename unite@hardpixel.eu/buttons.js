@@ -148,7 +148,8 @@ export const TrayIndicator = GObject.registerClass(
     addIcon(icon) {
       this._icons.push(icon)
 
-      const mask = St.ButtonMask.ONE | St.ButtonMask.TWO | St.ButtonMask.THREE
+      const { PRIMARY, MIDDLE, SECONDARY, ONE, TWO, THREE } = St.ButtonMask
+      const mask = (PRIMARY ?? ONE) | (MIDDLE ?? TWO) | (SECONDARY ?? THREE)
       const ibtn = new St.Button({ child: icon, button_mask: mask })
 
       this._indicators.add_child(ibtn)
