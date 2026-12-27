@@ -8,6 +8,7 @@
   "type": "module",
   "private": true,
   "scripts": {
+    "dev": "rollup -c -w",
     "build": "rollup -c",
     "package": "package=1 rollup -c"
   },
