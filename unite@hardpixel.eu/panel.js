@@ -28,6 +28,10 @@ class AppmenuButton extends Handlers.Feature {
     this.focused  = null
 
     this.signals.connect(
+      this.button, 'destroy', this._onActorDestroy.bind(this)
+    )
+
+    this.signals.connect(
       Main.overview, 'showing', this._syncState.bind(this)
     )
 
@@ -164,6 +168,10 @@ class AppmenuButton extends Handlers.Feature {
     this.setTextEllipsizeMode(this.ellipsizeMode)
   }
 
+  _onActorDestroy() {
+    this.signals.disconnectAll()
+  }
+
   destroy() {
     this.timeouts.removeAll()
     this.signals.disconnectAll()
@@ -187,6 +195,10 @@ class WindowButtons extends Handlers.Feature {
     this.themes   = new Theme.WindowControlsThemes()
     this.theme    = this.themes.default
     this.isDark   = true
+
+    this.signals.connect(
+      this.controls, 'destroy', this._onActorDestroy.bind(this)
+    )
 
     this.signals.connect(
       Main.overview, 'showing', this._syncVisible.bind(this)
@@ -374,6 +386,10 @@ class WindowButtons extends Handlers.Feature {
     }
   }
 
+  _onActorDestroy() {
+    this.signals.disconnectAll()
+  }
+
   destroy() {
     this.signals.disconnectAll()
     this.settings.disconnectAll()
@@ -472,6 +488,10 @@ class ActivitiesButton extends Handlers.Feature {
     this.settings = new Handlers.Settings()
 
     this.signals.connect(
+      Activities, 'destroy', this._onActorDestroy.bind(this)
+    )
+
+    this.signals.connect(
       Main.overview, 'showing', this._syncVisible.bind(this)
     )
 
@@ -524,6 +544,10 @@ class ActivitiesButton extends Handlers.Feature {
     }
   }
 
+  _onActorDestroy() {
+    this.signals.disconnectAll()
+  }
+
   destroy() {
     if (!Main.overview.isDummy) {
       Activities.container.show()
@@ -569,6 +593,10 @@ class DesktopName extends Handlers.Feature {
     this.label    = new Buttons.DesktopLabel()
 
     this.signals.connect(
+      this.label, 'destroy', this._onActorDestroy.bind(this)
+    )
+
+    this.signals.connect(
       Main.overview, 'showing', this._syncVisible.bind(this)
     )
 
@@ -612,6 +640,10 @@ class DesktopName extends Handlers.Feature {
   _onTextChanged() {
     const text = this.settings.get('desktop-name-text')
     this.label.setText(text)
+  }
+
+  _onActorDestroy() {
+    this.signals.disconnectAll()
   }
 
   destroy() {
