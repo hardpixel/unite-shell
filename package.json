@@ -1,6 +1,6 @@
 {
   "name": "unite",
-  "version": "85",
+  "version": "86",
   "description": "Unite is an extension that makes GNOME Shell look like Ubuntu Unity Shell",
   "repository": "https://github.com/hardpixel/unite-shell",
   "author": "Jonian Guveli",
