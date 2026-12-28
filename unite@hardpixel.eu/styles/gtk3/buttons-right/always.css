@@ -1,11 +1,11 @@
-window > headerbar:not(.selection-mode),
-window > .titlebar:not(.selection-mode),
-window > headerbar > headerbar:not(.selection-mode),
-window > .titlebar > .titlebar:not(.selection-mode),
-window > .titlebar > stack > headerbar:not(.selection-mode),
-window headerbar:last-child:not(.selection-mode),
-window .titlebar:last-child:not(.selection-mode),
-window .windowhandle:not(.selection-mode) {
+window > headerbar:not(.selection-mode):not(.chromium),
+window > .titlebar:not(.selection-mode):not(.chromium),
+window > headerbar > headerbar:not(.selection-mode):not(.chromium),
+window > .titlebar > .titlebar:not(.selection-mode):not(.chromium),
+window > .titlebar > stack > headerbar:not(.selection-mode):not(.chromium),
+window headerbar:last-child:not(.selection-mode):not(.chromium),
+window .titlebar:last-child:not(.selection-mode):not(.chromium),
+window .windowhandle:not(.selection-mode):not(.chromium) {
   padding-right: 0;
 }
 
@@ -15,7 +15,7 @@ window .titlebar > box.right {
   opacity: 0;
 }
 
-window .titlebar.default-decoration {
+window .titlebar.default-decoration:not(.chromium) {
   margin: -200px 0 0;
   opacity: 0;
 }

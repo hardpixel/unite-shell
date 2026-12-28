@@ -7,7 +7,7 @@ window headerbar windowcontrols.start {
   opacity: 0;
 }
 
-window .titlebar.default-decoration {
+window .titlebar.default-decoration:not(.chromium) {
   margin: -200px 0 0;
   opacity: 0;
 }

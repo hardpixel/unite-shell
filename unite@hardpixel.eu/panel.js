@@ -727,16 +727,23 @@ class TitlebarActions extends Handlers.Feature {
   }
 
   activate() {
-    this.signals  = new Handlers.Signals()
-    this.settings = new Handlers.Settings()
+    this.signals   = new Handlers.Signals()
+    this.settings  = new Handlers.Settings()
+    this.lastClick = null
 
+    // Use the capture phase, since GNOME 50 the panel window drag gesture
+    // claims button presses before they reach any signal handlers.
     this.signals.connect(
-      Main.panel, 'button-press-event', this._onButtonPressEvent.bind(this)
+      Main.panel, 'captured-event', this._onCapturedEvent.bind(this)
     )
   }
 
-  _onButtonPressEvent(actor, event) {
-    if (Main.modalCount > 0 || event.get_source() != null) {
+  _onCapturedEvent(actor, event) {
+    if (event.type() != Clutter.EventType.BUTTON_PRESS) {
+      return Clutter.EVENT_PROPAGATE
+    }
+
+    if (Main.modalCount > 0 || global.stage.get_event_actor(event) != Main.panel) {
       return Clutter.EVENT_PROPAGATE
     }
 
@@ -746,12 +753,11 @@ class TitlebarActions extends Handlers.Feature {
       return Clutter.EVENT_PROPAGATE
     }
 
-    const ccount = event.get_click_count && event.get_click_count()
     const button = event.get_button()
 
     let action = null
 
-    if (button == 1 && ccount == 2) {
+    if (button == 1 && this._isDoubleClick(event)) {
       action = this.settings.get('action-double-click-titlebar')
     }
 
@@ -772,6 +778,32 @@ class TitlebarActions extends Handlers.Feature {
     }
 
     return Clutter.EVENT_PROPAGATE
+  }
+
+  _isDoubleClick(event) {
+    // Clutter events no longer carry a click count, so track it here.
+    const settings = this._clutterSettings()
+    const [x, y]   = event.get_coords()
+    const time     = event.get_time()
+    const last     = this.lastClick
+
+    const double = last != null &&
+      time - last.time <= settings.double_click_time &&
+      Math.abs(x - last.x) <= settings.double_click_distance &&
+      Math.abs(y - last.y) <= settings.double_click_distance
+
+    this.lastClick = double ? null : { time, x, y }
+    return double
+  }
+
+  _clutterSettings() {
+    const context = global.stage.context
+
+    if (context && context.get_settings) {
+      return context.get_settings()
+    } else {
+      return Clutter.Settings.get_default()
+    }
   }
 
   _handleClickAction(action, win) {
@@ -807,6 +839,8 @@ class TitlebarActions extends Handlers.Feature {
   }
 
   destroy() {
+    this.lastClick = null
+
     this.signals.disconnectAll()
     this.settings.disconnectAll()
   }
